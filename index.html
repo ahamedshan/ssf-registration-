@@ -1,1 +1,115 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSF Civil Station Unit - Registration</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:#f1f5f2;
+  padding:20px;
+}
+.container{
+  max-width:500px;
+  margin:auto;
+  background:white;
+  padding:25px;
+  border-radius:16px;
+  box-shadow:0 4px 18px #0001;
+}
+header{
+  text-align:center;
+  background:#087443;
+  color:white;
+  padding:24px 12px;
+  border-radius:12px;
+  margin-bottom:22px;
+}
+header h2{margin:0 0 12px}
+header h3{margin:0}
+header p{margin:10px 0 0}
+label{
+  display:block;
+  font-weight:bold;
+  margin:15px 0 7px;
+}
+input{
+  width:100%;
+  padding:13px;
+  border:1px solid #ccc;
+  border-radius:8px;
+  font-size:16px;
+}
+button{
+  width:100%;
+  padding:15px;
+  margin-top:24px;
+  background:#087443;
+  color:white;
+  border:0;
+  border-radius:9px;
+  font-size:17px;
+  font-weight:bold;
+}
+.note{
+  text-align:center;
+  color:#666;
+  font-size:13px;
+}
+</style>
+</head>
+<body>
+<div class="container">
 
+<header>
+<h2>SSF CIVIL STATION UNIT</h2>
+<h3>കുട്ടികളുടെ സമ്മേളനം</h3>
+<p>Online Registration Form</p>
+</header>
+
+<form id="regForm">
+
+<label>കുട്ടിയുടെ പേര് *</label>
+<input type="text" name="child_name" required>
+
+<label>വയസ്സ് *</label>
+<input type="number" name="age" min="1" max="18" required>
+
+<label>ക്ലാസ് *</label>
+<input type="text" name="class" required>
+
+<label>മദ്രസ / യൂണിറ്റ് *</label>
+<input type="text" name="madrasa" required>
+
+<label>രക്ഷിതാവിന്റെ പേര് *</label>
+<input type="text" name="parent_name" required>
+
+<label>രക്ഷിതാവിന്റെ മൊബൈൽ നമ്പർ *</label>
+<input type="tel" name="phone" pattern="[0-9]{10}" maxlength="10" required>
+
+<label>സെക്ടർ</label>
+<input type="text" name="sector">
+
+<label>യൂണിറ്റ്</label>
+<input type="text" name="unit">
+
+<p class="note">
+രജിസ്ട്രേഷൻ വിവരങ്ങൾ രക്ഷിതാവിന്റെ അറിവോടെയും സമ്മതത്തോടെയും നൽകുക.
+</p>
+
+<button type="submit">Register</button>
+
+</form>
+</div>
+
+<script>
+document.getElementById("regForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  alert("Form design ready. Database connection is the next step.");
+});
+</script>
+</body>
+</html>
