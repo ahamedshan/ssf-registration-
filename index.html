@@ -110,11 +110,40 @@ required>
 </form>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <script>
+const SUPABASE_URL = "https://xqcltjagkkkiwgnycsqw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_PHB_4gWVx6ijpP7869cBsg_bkF_llEX";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
 document.getElementById("registration")
-.addEventListener("submit", function(e) {
+.addEventListener("submit", async function(e) {
   e.preventDefault();
-  alert("Form design completed! Database connection is pending.");
+
+  const form = e.target;
+  const data = new FormData(form);
+
+  const { error } = await db
+    .from("participants")
+    .insert([{
+      name: data.get("name"),
+      age: Number(data.get("age")),
+      class: data.get("class"),
+      phone: data.get("phone")
+    }]);
+
+  if (error) {
+    alert("Registration failed. Please try again.");
+    console.error(error);
+  } else {
+    alert("Registration successful!");
+    form.reset();
+  }
 });
 </script>
 
