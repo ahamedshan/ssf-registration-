@@ -1,144 +1,227 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ml">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>SSF Civil Station Unit Registration</title>
 
 <style>
-
 * {
   box-sizing: border-box;
 }
 
 body {
   margin: 0;
-  padding: 24px 16px;
+  padding: 25px 15px;
   font-family: Arial, sans-serif;
-  background: #ffffff;
-  color: #222222;
+  background: #eef5ef;
+  color: #263b32;
 }
 
 .container {
-  max-width: 460px;
-  margin: 35px auto;
+  max-width: 450px;
+  margin: 15px auto;
 }
 
-h1, h2 {
+.card {
+  background: white;
+  padding: 28px 23px;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px rgba(25,70,45,0.10);
+}
+
+.logo {
+  display: block;
+  width: 130px;
+  height: 110px;
+  object-fit: contain;
+  margin: 0 auto 15px;
+}
+
+.header {
   text-align: center;
-  color: #173d32;
+  margin-bottom: 25px;
 }
 
-.registration-card {
-  background: #ffffff;
-  padding: 28px 22px;
-  border: 1px solid #e5e5e5;
-  border-radius: 14px;
-  box-shadow: 0 4px 18px rgba(0,0,0,0.07);
+.header h2 {
+  color: #176b4b;
+  font-size: 21px;
+}
+
+.header h3 {
+  font-size: 25px;
+  color: #07552f;
+}
+
+.header p {
+  color: #75877b;
+}
+
+.divider {
+  height: 3px;
+  width: 65px;
+  background: #3b9b68;
+  margin: 15px auto;
 }
 
 label {
   display: block;
-  margin: 16px 0 7px;
-  font-weight: 600;
+  margin: 19px 0 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #315b43;
 }
 
 input {
   width: 100%;
-  padding: 13px;
-  border: 1px solid #d5d5d5;
-  border-radius: 8px;
+  padding: 15px;
+  border: 1px solid #dce8df;
+  border-radius: 11px;
   font-size: 16px;
+  outline: none;
+  background: #f8fbf8;
+}
+
+input:focus {
+  border-color: #329765;
 }
 
 button {
   width: 100%;
-  margin-top: 24px;
-  padding: 14px;
+  margin-top: 28px;
+  padding: 16px;
   border: none;
-  border-radius: 8px;
-  background: #176b4b;
+  border-radius: 30px;
+  background: #08783f;
   color: white;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: bold;
-  cursor: pointer;
 }
 
-button:hover {
-  background: #105238;
+button:disabled {
+  opacity: 0.6;
 }
 
+.footer {
+  text-align: center;
+  margin-top: 22px;
+  color: #176b4b;
+  font-size: 20px;
+}
 </style>
 </head>
 
 <body>
-<div class="container">
 
-<header>
+<div class="container">
+<div class="card">
+
+<header class="header">
+
+<img src="logo.png" class="logo" alt="Let's Smile">
+
 <h2>SSF CIVIL STATION UNIT</h2>
+
+<div class="divider"></div>
+
 <h3>കുട്ടികളുടെ സമ്മേളനം</h3>
-<p>Registration Form</p>
+
+<p>REGISTRATION FORM</p>
+
 </header>
 
 <form id="registration">
 
 <label>Name of Participant *</label>
-<input type="text" name="name" required>
+<input type="text" name="name"
+placeholder="Enter your name" required>
 
 <label>Age *</label>
 <input type="number" name="age"
-min="1" max="18" required>
+min="1" max="18"
+placeholder="Enter your age" required>
 
 <label>Class *</label>
-<input type="text" name="class" required>
+<input type="text" name="class"
+placeholder="Enter your class" required>
 
 <label>Mobile Number *</label>
 <input type="tel" name="phone"
 pattern="[0-9]{10}"
 maxlength="10"
+inputmode="numeric"
 placeholder="10 digit mobile number"
 required>
 
-<button type="submit">Register Now</button>
+<button type="submit" id="submitBtn">
+Submit Registration
+</button>
 
 </form>
+
+<div class="footer">Let's Smile...</div>
+
+</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <script>
-const SUPABASE_URL = "https://xqcltjagkkkiwgnycsqw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_PHB_4gWVx6ijpP7869cBsg_bkF_llEX";
+
+const SUPABASE_URL =
+"https://xqcltjagkkkiwgnycsqw.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_PHB_4gWVx6ijpP7869cBsg_bkF_llEX";
 
 const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+SUPABASE_URL,
+SUPABASE_KEY
 );
 
 document.getElementById("registration")
 .addEventListener("submit", async function(e) {
-  e.preventDefault();
 
-  const form = e.target;
-  const data = new FormData(form);
+e.preventDefault();
 
-  const { error } = await db
-    .from("participants")
-    .insert([{
-      name: data.get("name"),
-      age: Number(data.get("age")),
-      class: data.get("class"),
-      phone: data.get("phone")
-    }]);
+const form = e.target;
+const button = document.getElementById("submitBtn");
+const data = new FormData(form);
 
-  if (error) {
-    alert("Registration failed. Please try again.");
-    console.error(error);
-  } else {
-    alert("Registration successful!");
-    form.reset();
-  }
+button.disabled = true;
+button.textContent = "Submitting...";
+
+try {
+
+const { error } = await db
+.from("participants")
+.insert([{
+name: data.get("name"),
+age: Number(data.get("age")),
+class: data.get("class"),
+phone: data.get("phone")
+}]);
+
+if (error) throw error;
+
+alert("Registration Successful!");
+form.reset();
+
+} catch(error) {
+
+console.error(error);
+alert("Registration failed. Please try again.");
+
+} finally {
+
+button.disabled = false;
+button.textContent = "Submit Registration";
+
+}
+
 });
+
 </script>
 
 </body>
