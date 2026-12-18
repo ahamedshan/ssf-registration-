@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="ml">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,6 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+
 * {
   box-sizing: border-box;
 }
@@ -26,6 +29,8 @@ body {
   margin: 20px auto;
 }
 
+/* LOGO */
+
 .logo {
   display: block;
   width: 115px;
@@ -33,6 +38,8 @@ body {
   object-fit: contain;
   margin: 0 auto 18px;
 }
+
+/* HEADER */
 
 .header {
   text-align: center;
@@ -63,8 +70,9 @@ body {
 /* CONFERENCE POSTER */
 
 .poster {
-  width: 100%;
-  margin: 20px auto;
+  width: 75%;
+  max-width: 330px;
+  margin: 15px auto 20px;
   border-radius: 16px;
   overflow: hidden;
 }
@@ -106,6 +114,7 @@ body {
   font-size: 19px;
   font-weight: 800;
   margin-top: 8px;
+  color: #222;
 }
 
 .event-location {
@@ -116,7 +125,7 @@ body {
   color: #222;
 }
 
-/* REGISTRATION FORM */
+/* PARTICIPANT DETAILS */
 
 .section-title {
   font-size: 21px;
@@ -146,6 +155,8 @@ input:focus {
   background: #fff;
 }
 
+/* SUBMIT BUTTON */
+
 button {
   width: 100%;
   padding: 17px;
@@ -163,6 +174,8 @@ button:disabled {
   opacity: 0.6;
 }
 
+/* FOOTER */
+
 .footer {
   text-align: center;
   margin-top: 25px;
@@ -173,6 +186,7 @@ button:disabled {
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 480px) {
+
   .header h1 {
     font-size: 23px;
   }
@@ -188,7 +202,9 @@ button:disabled {
   .event-location {
     font-size: 17px;
   }
+
 }
+
 </style>
 </head>
 
@@ -210,6 +226,7 @@ button:disabled {
 
 </header>
 
+
 <!-- CONFERENCE POSTER -->
 
 <div class="poster">
@@ -221,6 +238,7 @@ button:disabled {
 
 </div>
 
+
 <!-- EVENT DETAILS -->
 
 <div class="event-details">
@@ -228,22 +246,25 @@ button:disabled {
 <h3>കുട്ടികളുടെ സമ്മേളനം</h3>
 
 <div class="event-date">
-ഡിസംബർ 12 ഞായർ
+  🗓️ ഡിസംബർ 12 ഞായർ
 </div>
 
 <div class="event-time">
-10:00 AM
+  ⏰ 10:00 AM
 </div>
 
 <div class="event-location">
-സബീലുൽ ജന്ന മദ്രസ
+  📍 സബീലുൽ ജന്ന മദ്രസ
 </div>
 
 </div>
 
-<!-- PARTICIPANT DETAILS -->
 
-<h3 class="section-title">Participant Details</h3>
+<!-- PARTICIPANT REGISTRATION -->
+
+<h3 class="section-title">
+Participant Details
+</h3>
 
 <form id="registration">
 
@@ -294,6 +315,7 @@ SUBMIT REGISTRATION
 
 </form>
 
+
 <!-- FOOTER -->
 
 <div class="footer">
@@ -301,6 +323,7 @@ Let's Smile...
 </div>
 
 </div>
+
 
 <!-- SUPABASE CONNECTION -->
 
