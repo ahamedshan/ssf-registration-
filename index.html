@@ -4,7 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>SSF Civil Station Unit Registration</title>
+<title>SSF Civil Station Unit</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
@@ -13,90 +15,108 @@
 
 body {
   margin: 0;
-  padding: 25px 15px;
+  padding: 25px 18px;
+  background: #ffffff;
+  color: #171717;
   font-family: Arial, sans-serif;
-  background: #eef5ef;
-  color: #263b32;
 }
 
 .container {
-  max-width: 450px;
-  margin: 15px auto;
-}
-
-.card {
-  background: white;
-  padding: 28px 23px;
-  border-radius: 22px;
-  box-shadow: 0 8px 30px rgba(25,70,45,0.10);
+  max-width: 440px;
+  margin: 20px auto;
 }
 
 .logo {
   display: block;
-  width: 130px;
-  height: 110px;
+  width: 115px;
+  height: 115px;
   object-fit: contain;
-  margin: 0 auto 15px;
+  margin: 0 auto 18px;
 }
 
 .header {
   text-align: center;
-  margin-bottom: 25px;
+  margin-bottom: 35px;
+}
+
+.header h1 {
+  font-family: "Cooper Black", Georgia, serif;
+  font-size: 25px;
+  font-weight: 900;
+  margin: 10px 0;
+  color: #111111;
 }
 
 .header h2 {
-  color: #176b4b;
-  font-size: 21px;
-}
-
-.header h3 {
-  font-size: 25px;
-  color: #07552f;
+  font-family: "Noto Sans Malayalam", sans-serif;
+  font-size: 23px;
+  font-weight: 700;
+  margin: 15px 0;
 }
 
 .header p {
-  color: #75877b;
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #777;
 }
 
-.divider {
-  height: 3px;
-  width: 65px;
-  background: #3b9b68;
-  margin: 15px auto;
+.banner {
+  background: #f2f2f2;
+  padding: 22px;
+  border-radius: 18px;
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.banner h3 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.banner p {
+  color: #666;
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 21px;
+  font-weight: bold;
+  margin-bottom: 20px;
 }
 
 label {
   display: block;
-  margin: 19px 0 8px;
   font-size: 14px;
   font-weight: bold;
-  color: #315b43;
+  margin: 20px 0 9px;
 }
 
 input {
   width: 100%;
-  padding: 15px;
-  border: 1px solid #dce8df;
+  padding: 16px;
+  border: 1px solid #eeeeee;
   border-radius: 11px;
+  background: #f4f4f4;
   font-size: 16px;
   outline: none;
-  background: #f8fbf8;
 }
 
 input:focus {
-  border-color: #329765;
+  border-color: #777;
+  background: #fff;
 }
 
 button {
   width: 100%;
-  margin-top: 28px;
-  padding: 16px;
+  padding: 17px;
+  margin-top: 30px;
   border: none;
-  border-radius: 30px;
-  background: #08783f;
+  border-radius: 12px;
+  background: #111111;
   color: white;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 button:disabled {
@@ -105,9 +125,9 @@ button:disabled {
 
 .footer {
   text-align: center;
-  margin-top: 22px;
-  color: #176b4b;
-  font-size: 20px;
+  margin-top: 25px;
+  color: #888;
+  font-size: 13px;
 }
 </style>
 </head>
@@ -115,54 +135,67 @@ button:disabled {
 <body>
 
 <div class="container">
-<div class="card">
 
 <header class="header">
 
-<img src="logo.png" class="logo" alt="Let's Smile">
+<img src="logo.png" class="logo" alt="Let's Smile Logo">
 
-<h2>SSF CIVIL STATION UNIT</h2>
+<h1>SSF CIVIL STATION UNIT</h1>
 
-<div class="divider"></div>
-
-<h3>കുട്ടികളുടെ സമ്മേളനം</h3>
+<h2>കുട്ടികളുടെ സമ്മേളനം</h2>
 
 <p>REGISTRATION FORM</p>
 
 </header>
 
+<div class="banner">
+<h3>Welcome!</h3>
+<p>Join us for the Children's Conference</p>
+</div>
+
+<h3 class="section-title">Participant Details</h3>
+
 <form id="registration">
 
-<label>Name of Participant *</label>
-<input type="text" name="name"
-placeholder="Enter your name" required>
+<label>Full Name *</label>
+<input type="text"
+name="name"
+placeholder="Enter your full name"
+required>
 
 <label>Age *</label>
-<input type="number" name="age"
-min="1" max="18"
-placeholder="Enter your age" required>
+<input type="number"
+name="age"
+min="1"
+max="18"
+placeholder="Enter your age"
+required>
 
 <label>Class *</label>
-<input type="text" name="class"
-placeholder="Enter your class" required>
+<input type="text"
+name="class"
+placeholder="Enter your class"
+required>
 
 <label>Mobile Number *</label>
-<input type="tel" name="phone"
+<input type="tel"
+name="phone"
 pattern="[0-9]{10}"
 maxlength="10"
 inputmode="numeric"
-placeholder="10 digit mobile number"
+placeholder="Enter mobile number"
 required>
 
 <button type="submit" id="submitBtn">
-Submit Registration
+SUBMIT REGISTRATION
 </button>
 
 </form>
 
-<div class="footer">Let's Smile...</div>
-
+<div class="footer">
+Let's Smile...
 </div>
+
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -190,7 +223,7 @@ const button = document.getElementById("submitBtn");
 const data = new FormData(form);
 
 button.disabled = true;
-button.textContent = "Submitting...";
+button.textContent = "SUBMITTING...";
 
 try {
 
@@ -216,7 +249,7 @@ alert("Registration failed. Please try again.");
 } finally {
 
 button.disabled = false;
-button.textContent = "Submit Registration";
+button.textContent = "SUBMIT REGISTRATION";
 
 }
 
